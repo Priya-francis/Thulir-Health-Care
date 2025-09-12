@@ -1,0 +1,207 @@
+.products-section {
+  padding: 20px;
+  background: #f9f9f9;
+  min-height: 100vh;
+  padding-bottom: 100px;
+  
+}
+
+.title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #333;
+  
+}
+.align{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-left: 15px;
+    margin-right: 15px;   
+}
+div.align .price {
+  color: green !important;
+  /* font-weight: bold; */
+  font-size: 16px !important;
+
+  background-color: green;
+  border-radius:8px;
+  color: white !important;
+  padding: 3px;
+  margin-top: 12px;
+  width: 60px;
+}
+div.align .rating{
+    font-size: 18px !important;
+     /* border: 1px solid green; */
+  background-color: maroon;
+  border-radius:14px;
+  color: white !important;
+  padding: 4px;
+  width: 100px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  /* margin-top: 100px; */
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.card h2 {
+  font-size: 1.2rem;
+  color: #222;
+  margin: 10px 0;
+}
+
+.card .desc {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.card .price {
+  font-size: 1rem;
+  font-weight: bold;
+  color: green;
+  margin-bottom: 5px;
+}
+
+.card .rating {
+  font-size: 0.9rem;
+  color: #ff9900;
+}
+
+.add-btn {
+  margin-top: 10px;
+  padding: 9px 12px;
+  background: green;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.add-btn:hover {
+  background: darkgreen;
+}
+.product-details-container {
+  width: 90%;
+  max-width: 900px;
+  margin: 30px auto;
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.back-btn {
+  background-color: green;
+  color: white;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-bottom: 15px;
+}
+
+.back-btn:hover {
+  background-color: green;
+}
+
+.product-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.product-img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 8px;
+}
+
+.details-info {
+  flex: 1;
+}
+
+.details-info h1 {
+  margin-top: 0;
+}
+
+.details-info .price {
+  font-size: 24px;
+  color:green;
+  margin: 10px 0;
+}
+
+.details-info .desc {
+  margin-bottom: 10px;
+}
+
+.details-info .rating {
+  margin-bottom: 15px;
+}
+
+.details-info .add-btn {
+  padding: 10px 20px;
+  background-color: green;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+ 
+.details-info .add-btn:hover {
+  background-color: green;
+}
+
+.add-btn {
+  margin-top: 10px;
+  padding: 9px 12px;
+  background: green;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.add-btn:hover {
+  background: darkgreen;
+}
+
+.add-btn.added {
+  background: red;
+  color: white;
+}
+
+.add-btn.added:hover {
+  background: darkred;
+}
