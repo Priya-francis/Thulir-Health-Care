@@ -11,7 +11,7 @@ export default function Orders() {
 
     const fetchOrders = async () => {
       try {
-        const res = await axios.post("http://thulir.prijo.shop/orders/get", {
+        const res = await axios.post("https://thulir-backend-1.onrender.com/orders/get", {
           userId: user.id,
         });
         console.log("Orders API response:", res.data.orders);
@@ -54,7 +54,7 @@ export default function Orders() {
                 {order.items.map((item, id) => (
                   <div className="order-item" key={id}>
                     <img
-                      src={`http://thulir.prijo.shop${item.productId?.image}`}
+                      src={`https://thulir-backend-1.onrender.com${item.productId?.image}`}
                       alt={item.productId?.name}
                     />
                     <div>

@@ -14,7 +14,7 @@ export default function Testimonials() {
 
   
   useEffect(() => {
-    axios.get("http://thulir.prijo.shop/testimonial/getall")
+    axios.get("https://thulir-backend-1.onrender.com/testimonial/getall")
       .then(res => setTestimonials(res.data.Doc))
       .catch(err => console.error(err));
   }, []);
@@ -30,7 +30,7 @@ export default function Testimonials() {
 const handleSubmit = async (e) => {
   e.preventDefault();
   try {
-    const res = await axios.post("http://thulir.prijo.shop/testimonial/create", formData);
+    const res = await axios.post("https://thulir-backend-1.onrender.com/testimonial/create", formData);
 
    
     setTestimonials([...testimonials, res.data.Doc]);

@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import axios from "axios";
 import Swal from "sweetalert2";
@@ -34,7 +33,7 @@ export default function Contact() {
       );
 
      
-      await axios.post("http://thulir.prijo.shop/contact/create", formData);
+      await axios.post("https://thulir-backend-1.onrender.com/contact/create", formData);
 
       Swal.fire({
         icon: "success",

@@ -110,6 +110,19 @@
   transition: transform 0.2s ease, background 0.3s ease;
 }
 
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quantity-controls button {
+  padding: 1px 2px;
+  font-size: 6px;
+  cursor: pointer;
+}
+
+
 .checkout-btn:hover {
   transform: scale(1.05);
   background: linear-gradient(90deg, #1b5e20, #43a047);

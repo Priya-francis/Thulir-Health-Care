@@ -32,7 +32,7 @@ export default function Carousel({ items }) {
       <div className="carousel-cards">
         {visibleItems.map((item) => (
           <div key={item._id} className="carousel-card">
-            <img src={`http://thulir.prijo.shop/${item.image}`} alt={item.name} />
+            <img src={`https://thulir-backend-1.onrender.com/${item.image}`} alt={item.name} />
             <h3>{item.name}</h3>
             <p>{item.desc}</p>
           </div>

@@ -15,7 +15,7 @@ export default function Signup() {
     e.preventDefault();
 
     try {
-  const response = await axios.post("http://thulir.prijo.shop/user/signup", formData);
+  const response = await axios.post("https://thulir-backend-1.onrender.com/user/signup", formData);
 
   alert(response.data.message || "Account created successfully!");
   navigate("/login");

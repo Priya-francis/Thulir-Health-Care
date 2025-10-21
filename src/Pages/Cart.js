@@ -6,7 +6,8 @@ import "./Cart.css";
 import axios from "axios";
 
 function Cart() {
-  const { cart, removeFromCart, getTotalAmount, clearCart } = useContext(CartContext);
+  const { cart, removeFromCart, increaseQuantity, decreaseQuantity, getTotalAmount, clearCart } =
+    useContext(CartContext);
   const navigate = useNavigate();
 
   const handleCheckout = async () => {
@@ -19,8 +20,7 @@ function Cart() {
       const user = JSON.parse(localStorage.getItem("user"));
       const totalAmount = getTotalAmount();
 
-      
-      await axios.post("http://thulir.prijo.shop/orders/create", {
+      await axios.post("https://thulir-backend-1.onrender.com/orders/create", {
         userId: user.id,
         items: cart.map((item) => ({
           productId: item.productId._id,
@@ -29,7 +29,6 @@ function Cart() {
         totalAmount,
       });
 
-      
       Swal.fire({
         title: "Order Confirmed",
         text: "Your order has been confirmed successfully!",
@@ -37,8 +36,8 @@ function Cart() {
         confirmButtonText: "OK",
       }).then((result) => {
         if (result.isConfirmed) {
-          clearCart();        
-          navigate("/orders"); 
+          clearCart();
+          navigate("/orders");
         }
       });
     } catch (err) {
@@ -56,17 +55,23 @@ function Cart() {
         <>
           <div className="cart-items">
             {cart
-              .filter(item => item.productId) 
+              .filter((item) => item.productId)
               .map((item) => (
                 <div className="cart-item" key={item.productId._id}>
                   <img
-                    src={`http://thulir.prijo.shop${item.productId.image || ""}`}
+                    src={`https://thulir-backend-1.onrender.com${item.productId.image || ""}`}
                     alt={item.productId.name || "Product"}
                   />
                   <div className="cart-info">
                     <h2>{item.productId.name || "Product Name"}</h2>
                     <p>Price: ₹{item.productId.price || 0}</p>
-                    <p>Qty: {item.quantity || 0}</p>
+                    
+                    <div className="quantity-controls">
+                      <button onClick={() => decreaseQuantity(item.productId._id)}>➖</button>
+                      <span>{item.quantity}</span>
+                      <button onClick={() => increaseQuantity(item.productId._id)}>➕</button>
+                    </div>
+
                     <p>Subtotal: ₹{(item.productId.price || 0) * (item.quantity || 0)}</p>
                   </div>
                   <button
@@ -92,4 +97,3 @@ function Cart() {
 }
 
 export default Cart;
-

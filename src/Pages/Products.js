@@ -15,7 +15,7 @@ export default function Products() {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const res = await axios.get("http://thulir.prijo.shop/product/getall");
+        const res = await axios.get("https://thulir-backend-1.onrender.com/product/getall");
         setProductsData(res.data.Doc || res.data);
       } catch (err) {
         console.error("Error fetching products:", err);
@@ -57,7 +57,7 @@ export default function Products() {
           productsData.map((product) => (
             <div className="card" key={product._id}>
               <img
-                src={`http://thulir.prijo.shop${product.image}`}
+                src={`https://thulir-backend-1.onrender.com${product.image}`}
                 alt={product.name}
                 onClick={() => navigate()}
                 style={{ cursor: "pointer" }}

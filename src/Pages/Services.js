@@ -9,7 +9,7 @@ export default function Services() {
   useEffect(() => {
     const fetchServices = async () => {
       try {
-        const res = await axios.get("http://thulir.prijo.shop/services/getall");
+        const res = await axios.get("https://thulir-backend-1.onrender.com/services/getall");
         setServicesData(res.data.Doc); 
       } catch (err) {
         console.error("Error fetching services:", err);

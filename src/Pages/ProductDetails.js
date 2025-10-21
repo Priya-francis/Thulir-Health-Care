@@ -13,7 +13,7 @@ export default function ProductDetails() {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const res = await axios.get(`http://thulir.prijo.shop/product/get/${id}`);
+        const res = await axios.get(`https://thulir-backend-1.onrender.com/product/get/${id}`);
         
         setProduct(res.data.Doc[0]);
       } catch (err) {
@@ -38,7 +38,7 @@ export default function ProductDetails() {
       </button>
       <div className="product-details">
         <img
-          src={`http://thulir.prijo.shop${product.image}`}
+          src={`https://thulir-backend-1.onrender.com${product.image}`}
           alt={product.name}
           className="product-img"
         />

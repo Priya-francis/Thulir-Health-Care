@@ -16,7 +16,7 @@ export default function Login() {
   e.preventDefault();
 
  try {
-  const response = await axios.post("http://thulir.prijo.shop/user/login", formData);
+  const response = await axios.post("https://thulir-backend-1.onrender.com/user/login", formData);
 
   if (response.data.message === "Login successful") {
     Swal.fire({
@@ -62,3 +62,4 @@ export default function Login() {
     </div>
   );
 }
+
